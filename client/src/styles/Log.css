@@ -1,0 +1,85 @@
+.log{
+    justify-content: center;
+    align-items: center;
+    background-color: transparent;
+    padding: 30px;
+    width: 50%;
+    min-width: 300px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+}
+
+.log h1{
+    color : white;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.logForm{
+    display: flex;
+    flex-direction: column;
+    color: white;
+}
+
+.logForm input{
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 13px;
+    color: white;
+    font-size: 16px;
+    background-color: transparent;
+    outline: none;
+}
+
+.logOptions{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.logOptions a{
+    color: white;
+    text-decoration: none;
+}
+
+.logOptions Link:hover, .registerLink Link:hover{
+    text-decoration: underline;
+    color: rgb(183, 183, 183);
+}
+
+.logOptions label{
+    color: white;
+}
+
+.registerLink{
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.registerLink button{
+    color: black;
+    width: 100%;
+    padding: 10px;
+    border-radius: 15px;
+    font-size: 15px;
+    outline: none;
+    border: none;
+}
+
+.registerLink button:hover{
+    background-color: lightblue;
+    color: white;
+    cursor: pointer;
+}
+
+p:link{
+    color: white;
+    text-decoration: underline;
+}

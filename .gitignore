@@ -1,0 +1,19 @@
+# Dépendances (les dossiers très lourds à ne JAMAIS push)
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Fichiers de configuration locale et variables d'environnement (clés secrètes)
+.env
+.env.local
+server/.env
+client/.env.local
+client.env
+
+# Builds de production (générés automatiquement)
+client/dist/
+client/build/
+
+# Fichiers du système ou de l'éditeur
+.DS_Store
+.vscode/
