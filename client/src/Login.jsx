@@ -1,17 +1,43 @@
 import './styles/Log.css';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
+import axios from 'axios';
 
 function Login({user, setUser}) {
+    const navigate = useNavigate();
 
     const [filledFields, setFilledFields] = useState(true);
-    const handleLogin = () => {
+    const [errorMessage, setErrorMessage] = useState("");
+    const handleLogin = async (e) => {
+        e.preventDefault();
+        // Verifying that all fields are filled
         if (!user?.email || !user?.password) {
             setFilledFields(false);
             return;
-        }
-        alert(`Login attempted with: ${user?.email}`);
+            }
         setFilledFields(true);
+        // Attempting to log in the user
+        try {
+            // Sending a POST request to the server with the user's email and password
+            const response = await axios.post('http://localhost:8000/api/login', {
+                email: user.email,
+                password: user.password
+            });
+            /*
+                If the login is successful, the server will respond with a token 
+                that can be used for authenticated requests. 
+                We store this token in localStorage and navigate to the home page.
+            */
+            const token = response.data.token;
+
+            token && localStorage.setItem('token', token);
+            // Navigating to the home page after successful login
+            navigate('/home');
+        } catch (error) {
+            const message = error.response?.data?.message || 'An error occurred during login';
+            console.error('Error logging in:', error.response?.data || error.message);
+            setErrorMessage(message);
+        }            
     }
 
     return(
@@ -43,11 +69,12 @@ function Login({user, setUser}) {
             </div>
             <div className="registerLink">
                 <button
-                    onClick = {() => {handleLogin()}}
+                    onClick = {handleLogin}
                 >
                     Login
                 </button>
                 {filledFields === false && <p className="error">Please fill in all fields</p>}
+                {errorMessage && <p className="error">{errorMessage}</p>}
                 <p>
                     Don't have an account? 
                     <Link to="/signUp">

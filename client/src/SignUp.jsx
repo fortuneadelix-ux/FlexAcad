@@ -1,17 +1,34 @@
 import './styles/Log.css';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
+import axios from 'axios';
 
 function SignUp({user, setUser}) {
-
+    const navigate = useNavigate();
+    const [errorMessage, setErrorMessage] = useState("");
     const [filledFields, setFilledFields] = useState(true);
-    const handleSignUp = () => {
+    const handleSignUp = async (e) => {
+        e.preventDefault();
         if (!user?.name || !user?.email || !user?.email.includes('@') || !user?.password) {
             setFilledFields(false);
             return;
         }
-        alert(`Sign up attempted with: ${user?.name}, ${user?.email}, ${user?.password}`);
         setFilledFields(true);
+        try {
+            const response = await axios.post('http://localhost:8000/api/signup', {
+                name: user.name,
+                email: user.email,
+                password: user.password
+            });
+
+            setUser({name: "", email: "", password: ""});
+            // Navigate to the login page after successful signup
+            navigate('/login');
+        } catch (error) {
+            const message = error.response?.data?.message || 'An error occurred during signup';
+            console.error('Error signing up:', error.response?.data || error.message);
+            setErrorMessage(message);
+        }
     }
 
     return(
@@ -45,10 +62,11 @@ function SignUp({user, setUser}) {
                 <Link to="/forgot-password">Forgot your password?</Link>
             </div>
             <div className="registerLink">
-                <button onClick = {() => {handleSignUp()}}>
+                <button onClick = {handleSignUp}>
                     Sign Up
                 </button>
                 {filledFields === false && <p className="error">Please fill in all fields</p>}
+                {errorMessage && <p className="error">{errorMessage}</p>}
                 <p>
                     Already have an account? 
                     <Link to="/login">
